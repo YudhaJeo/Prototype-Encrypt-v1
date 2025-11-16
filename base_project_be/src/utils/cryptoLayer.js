@@ -1,13 +1,6 @@
 // src/utils/cryptoLayer.js
 import crypto from "crypto";
 
-// ============================
-// Utilities
-// ============================
-/**
- * normalizeKey(key)
- * - returns { key32: Buffer(32), key16: Buffer(16) }
- */
 export function normalizeKey(key) {
   const hash = crypto.createHash("sha256").update(String(key)).digest();
   return { 
@@ -16,15 +9,11 @@ export function normalizeKey(key) {
   };
 }
 
-/** derive Caesar shift deterministically from key */
 export function caesarShiftFromKey(key) {
   const hash = crypto.createHash("sha256").update(String(key)).digest();
   return hash[0] % 26;
 }
 
-// ============================
-// 1) Caesar cipher
-// ============================
 export function caesarEncrypt(text, shift) {
   if (typeof text !== "string") text = String(text ?? "");
   if (typeof shift !== "number") shift = 5;
@@ -43,10 +32,7 @@ export function caesarDecrypt(text, shift) {
   });
 }
 
-// ============================
-// 2) AES-128-CBC
-//    store: base64(iv(16) || ciphertext)
-// ============================
+// 3) AES-128-CBC
 export function aes128cbcEncrypt(plaintext, key16) {
   if (!plaintext) plaintext = "";
   const iv = crypto.randomBytes(16);
@@ -68,20 +54,16 @@ export function aes128cbcDecrypt(b64, key16) {
   return Buffer.concat([p1, p2]).toString("utf8");
 }
 
-// ============================
 // 3) AES-256-GCM
-//    We store: base64(iv(12) || authTag(16) || ciphertext)
-// ============================
 export function aes256gcmEncrypt(plaintext, key32) {
   if (!plaintext) plaintext = "";
-  const iv = crypto.randomBytes(12); // GCM standard 12 bytes
+  const iv = crypto.randomBytes(12);
   const cipher = crypto.createCipheriv("aes-256-gcm", key32, iv);
   
   const enc1 = cipher.update(String(plaintext), "utf8");
   const enc2 = cipher.final();
-  const authTag = cipher.getAuthTag(); // 16 bytes
+  const authTag = cipher.getAuthTag();
   
-  // Store: iv + authTag + ciphertext
   const raw = Buffer.concat([iv, authTag, enc1, enc2]);
   return raw.toString("base64");
 }
@@ -101,22 +83,18 @@ export function aes256gcmDecrypt(b64, key32) {
   return Buffer.concat([p1, p2]).toString("utf8");
 }
 
-// ============================
 // 4) ChaCha20-Poly1305 (AEAD)
-//    We store: base64(iv(12) || authTag(16) || ciphertext)
-// ============================
 export function chacha20poly1305Encrypt(plaintext, key32) {
   if (!plaintext) plaintext = "";
-  const iv = crypto.randomBytes(12); // ChaCha20-Poly1305 uses 12 bytes nonce
+  const iv = crypto.randomBytes(12); 
   const cipher = crypto.createCipheriv("chacha20-poly1305", key32, iv, {
     authTagLength: 16
   });
   
   const enc1 = cipher.update(String(plaintext), "utf8");
   const enc2 = cipher.final();
-  const authTag = cipher.getAuthTag(); // 16 bytes
+  const authTag = cipher.getAuthTag();
   
-  // Store: iv + authTag + ciphertext
   const raw = Buffer.concat([iv, authTag, enc1, enc2]);
   return raw.toString("base64");
 }
@@ -138,10 +116,8 @@ export function chacha20poly1305Decrypt(b64, key32) {
   return Buffer.concat([p1, p2]).toString("utf8");
 }
 
-// ============================
 // 5) Multi-layer wrappers
 //    Order: Caesar -> AES-128-CBC -> AES-256-GCM -> ChaCha20-Poly1305 -> Base64
-// ============================
 export function encryptLayers(plainText, stegoKey) {
   const { key32, key16 } = normalizeKey(stegoKey);
   const shift = caesarShiftFromKey(stegoKey);

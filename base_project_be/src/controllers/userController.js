@@ -19,7 +19,6 @@ function safeEncrypt(value, key) {
   return encryptLayers(value, key);
 }
 
-
 export async function getAllUser(req, res) {
   try {
     const key = await getStegoKey();
@@ -64,7 +63,6 @@ export async function createUser(req, res) {
   }
 }
 
-
 export async function updateUser(req, res) {
   try {
     const id = req.params.id;
@@ -84,13 +82,11 @@ export async function updateUser(req, res) {
     });
 
     return res.json({ message: "User berhasil diperbarui" });
-
   } catch (err) {
     console.error("❌ ERROR updateUser:", err);
     return res.status(500).json({ error: err.message });
   }
 }
-
 
 export async function deleteUser(req, res) {
   try {

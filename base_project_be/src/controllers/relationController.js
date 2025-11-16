@@ -1,9 +1,28 @@
 import * as Relation from '../models/relationModel.js';
+import { decryptLayers } from "../utils/cryptoLayer.js";
+import { getStegoKey } from "../utils/getStegoKey.js";
+
+function safeDecrypt(value, key) {
+  try {
+    if (!value) return value;
+    return decryptLayers(value, key);
+  } catch (err) {
+    console.error("❌ Decrypt error pada value:", value.slice(0, 30), "...", err.message);
+    return "**DECRYPT_FAILED**";
+  }
+}
 
 export async function getAllRelation(req, res) {
   try {
+    const key = await getStegoKey();
+
     const data = await Relation.getAll();
-    res.json({ data });
+    const decrypted = data.map(row => ({
+      ...row,
+      USERNAME: safeDecrypt(row.USERNAME, key),
+    }));
+    
+    res.json({ data:decrypted });
   } catch (err) {
     console.error('Gagal get relation:', err);
     res.status(500).json({ error: err.message });

@@ -17,8 +17,8 @@ export default function AppLayout({ children }) {
       "/relation": "Relation"
     };
 
-    const currentTitle = titles[pathname] || "Yudha App";
-    document.title = `${currentTitle} | Yudha App`;
+    const currentTitle = titles[pathname] || "Prototype App";
+    document.title = `${currentTitle} | Prototype App`;
   }, [pathname]);
 
   return (

@@ -43,7 +43,7 @@ const AppTopbar = forwardRef((props, ref) => {
         <div className="layout-topbar">
             <Link href="/dashboard" className="layout-topbar-logo">
                 <img src="/layout/app-logo.png" alt="logo" />
-                <span>Yudha App</span>
+                <span>Prototype App</span>
             </Link>
 
             <button

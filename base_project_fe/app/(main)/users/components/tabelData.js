@@ -10,8 +10,8 @@ const TabelData = ({ data, loading, onEdit, onDelete }) => {
     <DataTable 
       value={data} 
       paginator 
-      rows={10} 
-      rowsPerPageOptions={[10, 25, 50, 75, 100, 250, 500, 1000]} 
+      rows={5} 
+      rowsPerPageOptions={[5, 10, 25, 50, 75, 100, 250, 500, 1000]} 
       loading={loading} 
       size="small"
       scrollable
@@ -19,6 +19,7 @@ const TabelData = ({ data, loading, onEdit, onDelete }) => {
       sortField="updated_at" 
       sortOrder={-1}
     >
+      <Column field="IDUSER" header="ID User" />
       <Column field="USERNAME" header="Username" />
       <Column field="EMAIL" header="Email" />
       <Column field="PASSWORD" header="Password" />

@@ -31,9 +31,9 @@ export async function getAllUser(req, res) {
       EMAIL: safeDecrypt(row.EMAIL, key),
       PASSWORD: safeDecrypt(row.PASSWORD, key),
     }));
-
+    
+    // console.log({ data: decrypted });
     return res.json({ data: decrypted });
-
   } catch (err) {
     console.error("❌ Gagal get user:", err);
     return res.status(500).json({ error: err.message });

@@ -3,15 +3,24 @@ import crypto from "crypto";
 
 export function normalizeKey(key) {
   const hash = crypto.createHash("sha256").update(String(key)).digest();
-  return { 
-    key32: hash, 
-    key16: hash.slice(0, 16) 
-  };
+
+  const key32 = hash;
+  const key16 = hash.slice(0, 16);
+
+  // console.log("🔑 normalizeKey called");
+  // console.log("Original key:", key);
+  // console.log("SHA256 hash (hex):", hash.toString("hex"));
+  // console.log("key32 (Buffer):", key32);
+  // console.log("key16 (first 16 bytes):", key16);
+
+  return { key32, key16 };
 }
 
 export function caesarShiftFromKey(key) {
   const hash = crypto.createHash("sha256").update(String(key)).digest();
-  return hash[0] % 26;
+  const shift = hash[0] % 26;
+
+  return shift;
 }
 
 export function caesarEncrypt(text, shift) {
@@ -32,7 +41,7 @@ export function caesarDecrypt(text, shift) {
   });
 }
 
-// 3) AES-128-CBC
+// 2) AES-128-CBC
 export function aes128cbcEncrypt(plaintext, key16) {
   if (!plaintext) plaintext = "";
   const iv = crypto.randomBytes(16);

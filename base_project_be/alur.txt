@@ -1,0 +1,22 @@
+[Client Input]
+     │
+     ▼
+[safeEncrypt]
+     │
+Caesar → AES-256-GCM → Base64
+     │
+     ▼
+[Database Tersimpan]
+
+--- Read ---
+[Database] 
+     │
+     ▼
+[safeDecrypt]
+Base64 unwrap → AES decrypt → Caesar decrypt
+     │
+     ▼
+[Plaintext ke Client]
+
+--- Key Management ---
+mars-logo.png → extract LSB → SHA-256 → Buffer 32 byte → AES key

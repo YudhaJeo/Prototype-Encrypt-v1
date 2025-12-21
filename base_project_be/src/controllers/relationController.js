@@ -1,13 +1,18 @@
 import * as Relation from '../models/relationModel.js';
 import { decryptLayers } from "../utils/cryptoLayer.js";
-import { getStegoKey } from "../utils/getStegoKey.js";
+import { getStegoKey } from "../utils/stego/getStegoKey.js";
 
 function safeDecrypt(value, key) {
   try {
     if (!value) return value;
     return decryptLayers(value, key);
   } catch (err) {
-    console.error("❌ Decrypt error pada value:", value.slice(0, 30), "...", err.message);
+    console.error(
+      "❌ Decrypt error pada value:",
+      value?.slice?.(0, 30),
+      "...",
+      err.message
+    );
     return "**DECRYPT_FAILED**";
   }
 }

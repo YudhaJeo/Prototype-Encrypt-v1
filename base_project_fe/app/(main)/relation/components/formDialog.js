@@ -39,6 +39,7 @@ const FormDialogRelation = ({
             value={form.IDUSER}
             onChange={(e) => setForm({ ...form, IDUSER: e.value })}
             placeholder="Pilih user"
+            filter
           />
           {errors.IDUSER && (
             <small className="text-red-500">{errors.IDUSER}</small>

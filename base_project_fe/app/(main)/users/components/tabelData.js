@@ -10,8 +10,8 @@ const TabelData = ({ data, loading, onEdit, onDelete }) => {
     <DataTable 
       value={data} 
       paginator 
-      rows={5} 
-      rowsPerPageOptions={[5, 10, 25, 50, 75, 100, 250, 500, 1000]} 
+      rows={50} 
+      rowsPerPageOptions={[5, 10, 25, 50, 75, 100, 250, 500, 1000, 2000]} 
       loading={loading} 
       size="small"
       scrollable

@@ -9,12 +9,12 @@ function safeDecrypt(value, key) {
     if (!value) return value;
     return decryptLayers(value, key);
   } catch (err) {
-    console.error(
-      "❌ Decrypt error pada value:",
-      value?.slice?.(0, 30),
-      "...",
-      err.message
-    );
+    // console.error(
+    //   "❌ Decrypt error pada value:",
+    //   value?.slice?.(0, 30),
+    //   "...",
+    //   err.message
+    // );
     return "**DECRYPT_FAILED**";
   }
 }
@@ -54,6 +54,7 @@ export async function createUser(req, res) {
       USERNAME: safeEncrypt(USERNAME, key),
       EMAIL: safeEncrypt(EMAIL, key),
       PASSWORD: safeEncrypt(PASSWORD, key),
+      IS_ENCRYPTED: true,
     });
 
     return res.json({ message: "User berhasil ditambahkan" });
@@ -78,6 +79,7 @@ export async function updateUser(req, res) {
       USERNAME: safeEncrypt(USERNAME, key),
       EMAIL: safeEncrypt(EMAIL, key),
       PASSWORD: safeEncrypt(PASSWORD, key),
+      IS_ENCRYPTED: true,
     });
 
     return res.json({ message: "User berhasil diperbarui" });

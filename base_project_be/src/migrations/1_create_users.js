@@ -6,6 +6,7 @@ export const up = async function (knex) {
     table.text('PASSWORD').notNullable();          
     table.timestamp('CREATED_AT').defaultTo(knex.fn.now());
     table.timestamp('UPDATED_AT').defaultTo(knex.fn.now());
+    table.boolean('IS_ENCRYPTED').notNullable().defaultTo(false);
   });
 };
 
